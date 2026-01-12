@@ -36,7 +36,6 @@
 
         canvas {
             display: block;
-            /* 背景：淡粉紅至淡黃漸層 */
             background: linear-gradient(180deg, #ffd1dc 0%, #fff9c4 100%);
             image-rendering: pixelated;
             box-shadow: 0 0 50px rgba(255, 182, 193, 0.3);
@@ -242,9 +241,14 @@
             const dx = this.x - cameraX;
             const dy = this.y + yOff;
             
-            ctx.fillStyle = '#fff9c4'; ctx.fillRect(dx + 4, dy + 8, 28, 24); // 淡黃色蛋糕體
-            ctx.fillStyle = '#ffb6c1'; ctx.fillRect(dx + 4, dy + 18, 28, 4); // 粉紅夾層
-            ctx.fillStyle = '#ff69b4'; ctx.fillRect(dx + 12, dy, 12, 10); // 櫻桃/草莓裝飾
+            // 奶油層 (頂部白色)
+            ctx.fillStyle = '#FFFFFF'; ctx.fillRect(dx + 2, dy + 4, 32, 6);
+            // 淡黃色蛋糕體
+            ctx.fillStyle = '#fff9c4'; ctx.fillRect(dx + 4, dy + 10, 28, 22); 
+            // 粉紅夾層
+            ctx.fillStyle = '#ffb6c1'; ctx.fillRect(dx + 4, dy + 18, 28, 4); 
+            // 草莓裝飾
+            ctx.fillStyle = '#ff69b4'; ctx.fillRect(dx + 12, dy - 2, 12, 10); 
         }
     }
 
@@ -261,14 +265,10 @@
             ctx.translate(dx, this.y);
             ctx.scale(this.scale, this.scale);
             
-            // 樹幹顏色調淺
             ctx.fillStyle = '#A67B5B'; ctx.fillRect(-10, -80, 20, 80); 
-            
-            // 修改：使用更淺的粉紅色櫻花葉簇
-            ctx.fillStyle = '#FFB7C5'; // 淡粉紅主色
+            ctx.fillStyle = '#FFB7C5'; 
             ctx.fillRect(-45, -135, 90, 50); ctx.fillRect(-35, -145, 70, 70);
-            
-            ctx.fillStyle = '#FFD1DC'; // 極淡粉紅亮點
+            ctx.fillStyle = '#FFD1DC'; 
             ctx.fillRect(-30, -130, 40, 20); ctx.fillRect(10, -110, 25, 20);
             
             ctx.restore();
@@ -276,16 +276,28 @@
     }
 
     function drawFinalCake() {
-        // 修改：白色部分換成淡黃色 (#FFF9C4)
+        // 大蛋糕：淡黃色 + 白色奶油層 (#FFFFFF)
         const svg = `
         <svg width="150" height="150" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 底層奶油 -->
+            <rect x="12" y="62" width="76" height="8" rx="4" fill="#FFFFFF" />
             <rect x="15" y="65" width="70" height="25" rx="4" fill="#FFF9C4" />
             <rect x="15" y="75" width="70" height="6" fill="#FFC1CC" />
+            
+            <!-- 中層奶油 -->
+            <rect x="22" y="42" width="56" height="6" rx="3" fill="#FFFFFF" />
             <rect x="25" y="45" width="50" height="20" rx="4" fill="#FFF9C4" />
             <rect x="25" y="52" width="50" height="5" fill="#FFC1CC" />
+            
+            <!-- 頂層奶油 -->
+            <rect x="32" y="25" width="36" height="6" rx="3" fill="#FFFFFF" />
             <rect x="35" y="28" width="30" height="17" rx="4" fill="#FFF9C4" />
+            
+            <!-- 蠟燭 -->
             <rect x="47" y="10" width="6" height="15" fill="#FFD700" />
             <circle cx="50" cy="8" r="4" fill="#FF4500" />
+            
+            <!-- 裝飾點綴 -->
             <rect x="25" y="62" width="6" height="6" fill="#FF69B4" />
             <rect x="69" y="62" width="6" height="6" fill="#FF69B4" />
         </svg>`;
@@ -360,12 +372,16 @@
         const dx = p.x - cameraX;
         if (dx + p.width < 0 || dx > CANVAS_WIDTH) return;
         
-        ctx.fillStyle = '#ffc1cc'; ctx.fillRect(dx, p.y, p.width, 10); // 頂部粉紅
-        ctx.fillStyle = '#fff9c4'; ctx.fillRect(dx, p.y + 10, p.width, p.height - 10); // 下層淡黃
+        // 奶油層 (頂部白色)
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(dx, p.y - 4, p.width, 6); 
+        // 地面層 (粉紅)
+        ctx.fillStyle = '#ffc1cc'; ctx.fillRect(dx, p.y + 2, p.width, 10); 
+        // 下層 (淡黃)
+        ctx.fillStyle = '#fff9c4'; ctx.fillRect(dx, p.y + 12, p.width, p.height - 12); 
         
         ctx.fillStyle = '#ffb6c1';
         for(let x=0; x < p.width; x += 40) {
-            ctx.fillRect(dx + x + 10, p.y + 15, 8, 8);
+            ctx.fillRect(dx + x + 10, p.y + 18, 8, 8);
         }
     }
 
